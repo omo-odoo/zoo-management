@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ANIMALS -->
+    <record id="zoo_animal_view_form" model="ir.ui.view">
+        <field name="name">zoo.animal.view.form</field>
+        <field name="model">zoo.animal</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar" options="{'preview_image': 'image'}"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Animal Name"/>
+                        </h1>
+                        <h3>
+                            <field name="species_id" placeholder="Species"/>
+                        </h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="birth_date"/>
+                            <field name="age"/>
+                            <field name="gender"/>
+                        </group>
+                        <group>
+                            <field name="enclosure_id"/>
+                            <field name="veterinarian_id"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Medical History" name="medical">
+                            <field name="medical_history_ids">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="type"/>
+                                    <field name="description"/>
+                                    <field name="treatment"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Feeding Schedule" name="feeding">
+                            <field name="feeding_ids">
+                                <list editable="bottom">
+                                    <field name="food_item"/>
+                                    <field name="quantity"/>
+                                    <field name="frequency"/>
+                                    <field name="time_of_day"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="zoo_animal_view_list" model="ir.ui.view">
+        <field name="name">zoo.animal.view.list</field>
+        <field name="model">zoo.animal</field>
+        <field name="arch" type="xml">
+            <list decoration-info="gender == 'unknown'">
+                <field name="name"/>
+                <field name="species_id"/>
+                <field name="enclosure_id"/>
+                <field name="gender"/>
+                <field name="age"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ENCLOSURES -->
+    <record id="zoo_enclosure_view_form" model="ir.ui.view">
+        <field name="name">zoo.enclosure.view.form</field>
+        <field name="model">zoo.enclosure</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Enclosure Name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="type"/>
+                            <field name="capacity"/>
+                        </group>
+                        <group>
+                            <field name="current_occupancy"/>
+                            <field name="responsible_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Current Inhabitants" name="animals">
+                            <field name="animal_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="species_id"/>
+                                    <field name="gender"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- SPECIES -->
+    <record id="zoo_species_view_list" model="ir.ui.view">
+        <field name="name">zoo.species.view.list</field>
+        <field name="model">zoo.species</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="scientific_name"/>
+                <field name="diet_type"/>
+                <field name="conservation_status"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ACTIONS -->
+    <record id="zoo_animal_action" model="ir.actions.act_window">
+        <field name="name">Animals</field>
+        <field name="res_model">zoo.animal</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="zoo_enclosure_action" model="ir.actions.act_window">
+        <field name="name">Enclosures</field>
+        <field name="res_model">zoo.enclosure</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="zoo_species_action" model="ir.actions.act_window">
+        <field name="name">Species</field>
+        <field name="res_model">zoo.species</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- MENUS -->
+    <menuitem id="zoo_menu_root" name="Zoo Management" web_icon="base,static/description/icon.png"/>
+    
+    <menuitem id="zoo_menu_animal_main" name="Animals" parent="zoo_menu_root" sequence="10"/>
+    <menuitem id="zoo_menu_animal" name="All Animals" parent="zoo_menu_animal_main" action="zoo_animal_action" sequence="10"/>
+    <menuitem id="zoo_menu_species" name="Species" parent="zoo_menu_animal_main" action="zoo_species_action" sequence="20"/>
+
+    <menuitem id="zoo_menu_facility" name="Facilities" parent="zoo_menu_root" sequence="20"/>
+    <menuitem id="zoo_menu_enclosure" name="Enclosures" parent="zoo_menu_facility" action="zoo_enclosure_action" sequence="10"/>
+</odoo>
